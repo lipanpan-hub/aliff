@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "author": "lppx",
   "bin": {
-    "aliff": "./bin/run.js"
+    "aff": "./bin/run.js"
   },
   "bugs": "https://github.com/lipanpan-hub/aliff/issues",
   "dependencies": {
@@ -63,7 +63,7 @@
   },
   "type": "module",
   "oclif": {
-    "bin": "aliff",
+    "bin": "aff",
     "dirname": "aliff",
     "commands": "./dist/commands",
     "nsisCustomization": "nsis/nsis.nsi",

@@ -6,7 +6,7 @@
  */
 
 /** 激活操作指引, 未激活拦截提示与 status 命令共用 */
-export const ACTIVATION_GUIDE = '请联系卖家购买并获取 license 文件, 然后运行: xns license activate <license 文件路径>'
+export const ACTIVATION_GUIDE = '请联系卖家购买并获取 license 文件, 然后运行: aff license activate <license 文件路径>'
 
 /** 无动态参数的校验失败原因 */
 export const LICENSE_REASONS = {
