@@ -3,6 +3,7 @@ import {Flags} from '@oclif/core'
 import {Shop1688Command} from '../lib/shop1688/shop1688-command.js'
 
 export default class Trend extends Shop1688Command {
+  static hiddenAliases = ['tr']
   static description = '查询类目/行业的周期趋势与价格分布'
   static examples = [
     '<%= config.bin %> <%= command.id %> --query "大码女装"',

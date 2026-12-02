@@ -3,7 +3,7 @@ import {Flags} from '@oclif/core'
 import {Shop1688Command} from '../lib/shop1688/shop1688-command.js'
 
 export default class ProdDetail extends Shop1688Command {
-  static aliases = ['prod_detail']
+  static hiddenAliases = ['prod_detail', 'detail', 'pd']
   static description = '查询1688商品详情，支持按 data-id 回读已保存的快照'
   static examples = [
     '<%= config.bin %> <%= command.id %> --item-ids "991122553819,894138137003"',

@@ -14,6 +14,7 @@ interface ProductSourceSelection {
 }
 
 export default class Publish extends Shop1688Command {
+  static hiddenAliases = ['pub', 'push']
   static description = '把选品商品铺货到指定的下游店铺'
   static examples = [
     '<%= config.bin %> <%= command.id %> --shop-code 123456 --data-id 20260101_120000_000 --dry-run',

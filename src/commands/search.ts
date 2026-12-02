@@ -4,6 +4,7 @@ import {SUPPORTED_CHANNELS} from '../lib/shop1688/constants.js'
 import {Shop1688Command} from '../lib/shop1688/shop1688-command.js'
 
 export default class Search extends Shop1688Command {
+  static hiddenAliases = ['s', 'find']
   static description = '在1688搜索商品，保存选品快照并返回商品列表'
   static examples = [
     '<%= config.bin %> <%= command.id %> --query "露营椅" --channel douyin',
