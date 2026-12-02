@@ -1,0 +1,104 @@
+{
+  "name": "@lppx/aliff",
+  "description": "A developer-friendly multi-command CLI tool",
+  "version": "0.0.0",
+  "author": "lppx",
+  "bin": {
+    "aliff": "./bin/run.js"
+  },
+  "bugs": "https://github.com/lipanpan-hub/aliff/issues",
+  "dependencies": {
+    "@earendil-works/pi-tui": "^1.7.0",
+    "@inquirer/prompts": "^8.8.1",
+    "@oclif/core": "^4",
+    "@oclif/plugin-autocomplete": "^4.0.6",
+    "@oclif/plugin-help": "^6",
+    "@oclif/plugin-not-found": "^4.0.7",
+    "@oclif/plugin-version": "^3.0.11",
+    "@oclif/plugin-warn-if-update-available": "^4.0.5",
+    "fuse.js": "^7.5.0",
+    "node-machine-id": "^1.1.12",
+    "pino": "^10.4.0",
+    "pino-mongodb": "^5.0.0",
+    "pino-pretty": "^13.2.0",
+    "pino-roll": "^4.0.0",
+    "prompts": "^2.4.2",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@eslint/compat": "^1",
+    "@oclif/prettier-config": "^0.2.1",
+    "@oclif/test": "^4",
+    "@types/chai": "^4",
+    "@types/mocha": "^10",
+    "@types/node": "^18",
+    "@types/prompts": "^2.4.9",
+    "chai": "^4",
+    "eslint": "^9",
+    "eslint-config-oclif": "^6",
+    "eslint-config-prettier": "^10",
+    "javascript-obfuscator": "^5.11.0",
+    "mocha": "^11",
+    "oclif": "^4",
+    "shx": "^0.3.3",
+    "ts-node": "^10",
+    "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "files": [
+    "./bin",
+    "./dist",
+    "./oclif.manifest.json"
+  ],
+  "homepage": "https://github.com/lipanpan-hub/aliff",
+  "keywords": [
+    "oclif"
+  ],
+  "license": "BSL",
+  "main": "dist/index.js",
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "oclif": {
+    "bin": "aliff",
+    "dirname": "aliff",
+    "commands": "./dist/commands",
+    "nsisCustomization": "nsis/nsis.nsi",
+    "hooks": {
+      "init": "./dist/hooks/init/inithook"
+    },
+    "plugins": [
+      "@oclif/plugin-help",
+      "@oclif/plugin-warn-if-update-available",
+      "@oclif/plugin-autocomplete",
+      "@oclif/plugin-not-found",
+      "@oclif/plugin-version"
+    ],
+    "topicSeparator": " ",
+    "topics": {
+      "hello": {
+        "description": "Say hello to the world and others"
+      }
+    }
+  },
+  "repository": "lipanpan-hub/aliff",
+  "scripts": {
+    "start": "node ./bin/run.js",
+    "build": "shx rm -rf dist tsconfig.tsbuildinfo oclif.manifest.json && tsc -b && node scripts/obfuscate.mjs && oclif manifest .",
+    "build:debug": "shx rm -rf dist tsconfig.tsbuildinfo oclif.manifest.json && tsc -b && oclif manifest .",
+    "lint": "eslint",
+    "pack:tarballs": "oclif pack tarballs",
+    "pack:win": "oclif pack win",
+    "pack:macos": "oclif pack macos",
+    "pack:deb": "oclif pack deb",
+    "postpack": "shx rm -f oclif.manifest.json",
+    "posttest": "npm run lint",
+    "prepack": "oclif manifest && oclif readme",
+    "test": "mocha --forbid-only \"test/**/*.test.ts\"",
+    "version": "oclif readme && git add README.md"
+  },
+  "types": "dist/index.d.ts"
+}
