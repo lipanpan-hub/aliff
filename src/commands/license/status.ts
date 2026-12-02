@@ -20,6 +20,7 @@ export default class LicenseStatus extends BaseCommand {
   static examples = ['<%= config.bin %> <%= command.id %>']
 
   public async run(): Promise<CommandResult> {
+    await this.parse(LicenseStatus)
     const licenseManager = LicenseManager.fromConfig(this.config)
     const status = licenseManager.getStatus()
 

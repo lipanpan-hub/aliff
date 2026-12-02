@@ -16,6 +16,7 @@ export default class ConfigShow extends BaseCommand {
   static examples = ['<%= config.bin %> <%= command.id %>']
 
   public async run(): Promise<CommandResult> {
+    await this.parse(ConfigShow)
     const configManager = ToolConfigManager.fromConfigDir(this.config.configDir)
     const configPath = configManager.getConfigPath()
     this.log(`配置文件路径: ${configPath}`)
