@@ -1,3 +1,4 @@
+import * as inquirer from '@inquirer/prompts'
 import {Command} from '@oclif/core'
 import {type Bindings, type Logger} from 'pino'
 
@@ -65,6 +66,22 @@ export abstract class BaseCommand extends Command {
     if (this.jsonEnabled()) {
       this.error(`该命令不支持 --json: ${reason}`)
     }
+  }
+
+  // 交互补全前的守卫: --json 或非交互终端下不能弹题, 直接提示应显式传入哪个参数
+  protected assertCanPrompt(requiredHint: string): void {
+    this.rejectInteractionInJsonMode(requiredHint)
+    if (!process.stdin.isTTY || !process.stdout.isTTY) {
+      this.error(`当前环境不支持交互输入，请显式传入: ${requiredHint}`)
+    }
+  }
+
+  // 缺失的必填文本参数交互补全, 空输入直接报错让用户重来
+  protected async promptRequiredText(message: string, requiredHint: string): Promise<string> {
+    this.assertCanPrompt(requiredHint)
+    const value = (await inquirer.input({message})).trim()
+    if (!value) this.error('输入不能为空')
+    return value
   }
 
   // 只挑 message/code/exitCode, 不展开整个 err, 避免带出体积大或有循环引用的内部字段

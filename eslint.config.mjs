@@ -49,6 +49,14 @@ export default [
     },
   },
   {
+    // 1688 能力沿用上游 skill 的 snake_case 数据契约, 与 Python 版 JSON 输出保持一致
+    files: ['src/lib/shop1688/**/*.ts'],
+    rules: {
+      camelcase: 'off',
+      'dot-notation': 'off',
+    },
+  },
+  {
     // oclif 模板的 bin 入口依赖 process.exit() 设置非 0 退出码, 属标准用法
     files: ['bin/**/*.js'],
     rules: {
