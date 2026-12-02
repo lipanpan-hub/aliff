@@ -44,6 +44,7 @@ export function buildSignedHeaders(
   body: string,
   contentType: string,
   akKeys: AkKeys,
+  skillVersion = SHOP1688_SKILL_VERSION,
 ): Record<string, string> {
   // #region 基础安全参数
   const timestamp = String(Math.floor(Date.now() / 1000))
@@ -55,7 +56,7 @@ export function buildSignedHeaders(
     'x-csk-time': timestamp,
     'x-csk-nonce': nonce,
     'x-csk-content-md5': contentMd5,
-    'x-csk-version': SHOP1688_SKILL_VERSION,
+    'x-csk-version': skillVersion,
   }
   // #endregion
 

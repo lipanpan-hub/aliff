@@ -81,6 +81,15 @@
     "topics": {
       "hello": {
         "description": "Say hello to the world and others"
+      },
+      "item": {
+        "description": "店铺选品与重点品圈选"
+      },
+      "order": {
+        "description": "88 生意通采购单交易"
+      },
+      "supplier": {
+        "description": "1688 供应商与工厂查询"
       }
     }
   },

@@ -50,7 +50,7 @@ export default [
   },
   {
     // 1688 能力沿用上游 skill 的 snake_case 数据契约, 与 Python 版 JSON 输出保持一致
-    files: ['src/lib/shop1688/**/*.ts'],
+    files: ['src/lib/shop1688/**/*.ts', 'src/lib/skillhub/**/*.ts'],
     rules: {
       camelcase: 'off',
       'dot-notation': 'off',

@@ -2,7 +2,7 @@
 
 import {request} from 'node:https'
 
-import {SHOP1688_BASE_URL} from './constants.js'
+import {SHOP1688_BASE_URL, SHOP1688_SKILL_VERSION} from './constants.js'
 import {
   Shop1688AuthError,
   Shop1688Error,
@@ -19,6 +19,16 @@ const RETRY_DELAY_BASE_MS = 1000
 interface HttpResponsePayload {
   status: number
   text: string
+}
+
+export interface Shop1688HttpClientOptions {
+  akKeys: AkKeys | null
+  // 网关地址, 默认 ainext 网关
+  baseUrl?: string
+  // 响应中业务数据所在字段; 为空串时返回完整响应体
+  payloadKey?: string
+  // x-csk-version 签名版本, 需与上游 skill 保持一致
+  skillVersion?: string
 }
 
 function delay(milliseconds: number): Promise<void> {
@@ -58,10 +68,14 @@ function mapBusinessError(result: Record<string, unknown>): never {
 export class Shop1688HttpClient {
   private readonly akKeys: AkKeys | null
   private readonly baseUrl: string
+  private readonly payloadKey: string
+  private readonly skillVersion: string
 
-  constructor(akKeys: AkKeys | null, baseUrl = SHOP1688_BASE_URL) {
-    this.akKeys = akKeys
-    this.baseUrl = baseUrl
+  constructor(options: Shop1688HttpClientOptions) {
+    this.akKeys = options.akKeys
+    this.baseUrl = options.baseUrl ?? SHOP1688_BASE_URL
+    this.payloadKey = options.payloadKey ?? 'model'
+    this.skillVersion = options.skillVersion ?? SHOP1688_SKILL_VERSION
   }
 
   /**
@@ -82,7 +96,14 @@ export class Shop1688HttpClient {
     }
 
     const bodyText = JSON.stringify(body)
-    const headers = buildSignedHeaders('POST', path, bodyText, 'application/json', this.akKeys)
+    const headers = buildSignedHeaders(
+      'POST',
+      path,
+      bodyText,
+      'application/json',
+      this.akKeys,
+      this.skillVersion,
+    )
     const url = new URL(`${this.baseUrl}${path}`)
 
     // #region 仅对网络异常重试, 业务/HTTP 错误直接抛出
@@ -123,12 +144,13 @@ export class Shop1688HttpClient {
     const result = parsed as Record<string, unknown>
     if (result.success === false) mapBusinessError(result)
 
-    const model = result.model ?? {}
-    if (!model || typeof model !== 'object' || Array.isArray(model)) {
-      throw new Shop1688ServiceError('API 返回结构异常（model 不是对象）')
+    // payloadKey 为空时返回完整响应, 供结构不固定的接口自行解析
+    const payload = this.payloadKey ? (result[this.payloadKey] ?? {}) : result
+    if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
+      throw new Shop1688ServiceError('API 返回结构异常（业务数据不是对象）')
     }
 
-    return model as Record<string, unknown>
+    return payload as Record<string, unknown>
   }
 
   private sendOnce(

@@ -5,6 +5,9 @@ export const SHOP1688_BASE_URL = 'https://ainext.1688.com'
 // 与上游 skill 保持一致的签名版本号
 export const SHOP1688_SKILL_VERSION = '1.0.1'
 
+// 1688 SkillHub 网关, 承载 88 生意通 / 选品 / 供应商等独立 skill
+export const SKILLS_GATEWAY_BASE_URL = 'https://skills-gateway.1688.com'
+
 // 接口单次提交/返回数量限制
 export const SEARCH_LIMIT = 20
 export const PUBLISH_LIMIT = 20

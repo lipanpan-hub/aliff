@@ -35,7 +35,7 @@ export class Shop1688ServiceContainer {
     this.akResolver = Shop1688AkResolver.fromConfigDir(configDir)
     this.store = Shop1688SnapshotStore.fromConfigDir(configDir)
 
-    const client = new Shop1688HttpClient(this.akResolver.readAkKeys())
+    const client = new Shop1688HttpClient({akKeys: this.akResolver.readAkKeys()})
     this.search = new SearchService(client, this.store)
     this.shops = new ShopsService(client)
     this.prodDetail = new ProdDetailService(client, this.store)
