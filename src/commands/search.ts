@@ -5,7 +5,7 @@ import {Shop1688Command} from '../lib/shop1688/shop1688-command.js'
 
 export default class Search extends Shop1688Command {
   static hiddenAliases = ['s', 'find']
-  static description = '在1688搜索商品，保存选品快照并返回商品列表'
+  static description = '在1688搜索商品，保存选品快照并返回商品列表,这个接口是标题字面分词匹配，不是语义搜索.长句/多概念会被拆词，命中任意一个词就算,未做相关性排序'
   static examples = [
     '<%= config.bin %> <%= command.id %> --query "录音卡" --channel douyin',
     '<%= config.bin %> <%= command.id %>',
