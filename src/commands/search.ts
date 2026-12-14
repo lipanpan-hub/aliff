@@ -7,7 +7,7 @@ export default class Search extends Shop1688Command {
   static hiddenAliases = ['s', 'find']
   static description = '在1688搜索商品，保存选品快照并返回商品列表'
   static examples = [
-    '<%= config.bin %> <%= command.id %> --query "露营椅" --channel douyin',
+    '<%= config.bin %> <%= command.id %> --query "录音卡" --channel douyin',
     '<%= config.bin %> <%= command.id %>',
   ]
 
