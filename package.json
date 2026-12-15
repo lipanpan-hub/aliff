@@ -96,7 +96,6 @@
   "repository": "lipanpan-hub/aliff",
   "scripts": {
     "start": "node ./bin/run.js",
-    "build": "shx rm -rf dist tsconfig.tsbuildinfo oclif.manifest.json && tsc -b && node scripts/obfuscate.mjs && oclif manifest .",
     "build:debug": "shx rm -rf dist tsconfig.tsbuildinfo oclif.manifest.json && tsc -b && oclif manifest .",
     "lint": "eslint",
     "pack:tarballs": "oclif pack tarballs",

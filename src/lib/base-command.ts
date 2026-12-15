@@ -2,7 +2,6 @@ import * as inquirer from '@inquirer/prompts'
 import {Command} from '@oclif/core'
 import {type Bindings, type Logger} from 'pino'
 
-import {LicenseGuard} from './license/index.js'
 import {LoggerManager} from './logger/index.js'
 
 // run() 的返回值会成为 --json 模式下信封的 data 字段;
@@ -108,15 +107,7 @@ export abstract class BaseCommand extends Command {
     await super.init()
 
     // 第二道校验(业务命令层): 即使 init hook 被删改, 所有继承 BaseCommand 的命令仍会拦截
-    const licenseGuard = LicenseGuard.fromConfig(this.config)
-    if (!licenseGuard.isExemptCommand(this.id)) {
-      try {
-        licenseGuard.assertActivated()
-      } catch (error) {
-        // 转成 oclif 的标准错误输出, 避免把自定义错误类名暴露在用户提示里
-        this.error((error as Error).message)
-      }
-    }
+
 
     // JSON 模式下关掉控制台 transport, 否则 pino-pretty 的日志会混进 stdout
     LoggerManager.instance.init(this.config.configDir, {isConsoleMuted: this.jsonEnabled()})
