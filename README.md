@@ -141,7 +141,7 @@ $ npm install -g @lppx/aliff
 $ aff COMMAND
 running command...
 $ aff (--version)
-@lppx/aliff/0.0.0 win32-x64 node-v24.22.2
+@lppx/aliff/2.0.1 win32-x64 node-v24.22.2
 $ aff --help [COMMAND]
 USAGE
   $ aff COMMAND
@@ -232,7 +232,7 @@ EXAMPLES
   $ aff check
 ```
 
-_See code: [src/commands/check.ts](https://github.com/lipanpan-hub/aliff/blob/v0.0.0/src/commands/check.ts)_
+_See code: [src/commands/check.ts](https://github.com/lipanpan-hub/aliff/blob/v2.0.1/src/commands/check.ts)_
 
 ## `aff config edit`
 
@@ -260,7 +260,7 @@ EXAMPLES
   $ aff config edit --editor
 ```
 
-_See code: [src/commands/config/edit.ts](https://github.com/lipanpan-hub/aliff/blob/v0.0.0/src/commands/config/edit.ts)_
+_See code: [src/commands/config/edit.ts](https://github.com/lipanpan-hub/aliff/blob/v2.0.1/src/commands/config/edit.ts)_
 
 ## `aff config set [AK]`
 
@@ -288,7 +288,7 @@ EXAMPLES
   $ aff config set
 ```
 
-_See code: [src/commands/config/set.ts](https://github.com/lipanpan-hub/aliff/blob/v0.0.0/src/commands/config/set.ts)_
+_See code: [src/commands/config/set.ts](https://github.com/lipanpan-hub/aliff/blob/v2.0.1/src/commands/config/set.ts)_
 
 ## `aff config show`
 
@@ -312,7 +312,7 @@ EXAMPLES
   $ aff config show
 ```
 
-_See code: [src/commands/config/show.ts](https://github.com/lipanpan-hub/aliff/blob/v0.0.0/src/commands/config/show.ts)_
+_See code: [src/commands/config/show.ts](https://github.com/lipanpan-hub/aliff/blob/v2.0.1/src/commands/config/show.ts)_
 
 ## `aff config switch [NAME]`
 
@@ -341,7 +341,7 @@ EXAMPLES
   $ aff config switch
 ```
 
-_See code: [src/commands/config/switch.ts](https://github.com/lipanpan-hub/aliff/blob/v0.0.0/src/commands/config/switch.ts)_
+_See code: [src/commands/config/switch.ts](https://github.com/lipanpan-hub/aliff/blob/v2.0.1/src/commands/config/switch.ts)_
 
 ## `aff help [COMMAND]`
 
@@ -381,7 +381,7 @@ EXAMPLES
   $ aff item overview
 ```
 
-_See code: [src/commands/item/overview.ts](https://github.com/lipanpan-hub/aliff/blob/v0.0.0/src/commands/item/overview.ts)_
+_See code: [src/commands/item/overview.ts](https://github.com/lipanpan-hub/aliff/blob/v2.0.1/src/commands/item/overview.ts)_
 
 ## `aff item score`
 
@@ -411,7 +411,7 @@ EXAMPLES
   $ aff item score --strategy all --limit 200 --top-n 5
 ```
 
-_See code: [src/commands/item/score.ts](https://github.com/lipanpan-hub/aliff/blob/v0.0.0/src/commands/item/score.ts)_
+_See code: [src/commands/item/score.ts](https://github.com/lipanpan-hub/aliff/blob/v2.0.1/src/commands/item/score.ts)_
 
 ## `aff item search`
 
@@ -438,7 +438,7 @@ EXAMPLES
   $ aff item search
 ```
 
-_See code: [src/commands/item/search.ts](https://github.com/lipanpan-hub/aliff/blob/v0.0.0/src/commands/item/search.ts)_
+_See code: [src/commands/item/search.ts](https://github.com/lipanpan-hub/aliff/blob/v2.0.1/src/commands/item/search.ts)_
 
 ## `aff item shop-data`
 
@@ -458,7 +458,7 @@ EXAMPLES
   $ aff item shop-data
 ```
 
-_See code: [src/commands/item/shop-data.ts](https://github.com/lipanpan-hub/aliff/blob/v0.0.0/src/commands/item/shop-data.ts)_
+_See code: [src/commands/item/shop-data.ts](https://github.com/lipanpan-hub/aliff/blob/v2.0.1/src/commands/item/shop-data.ts)_
 
 ## `aff opportunities`
 
@@ -478,7 +478,7 @@ EXAMPLES
   $ aff opportunities
 ```
 
-_See code: [src/commands/opportunities.ts](https://github.com/lipanpan-hub/aliff/blob/v0.0.0/src/commands/opportunities.ts)_
+_See code: [src/commands/opportunities.ts](https://github.com/lipanpan-hub/aliff/blob/v2.0.1/src/commands/opportunities.ts)_
 
 ## `aff order account`
 
@@ -498,7 +498,7 @@ EXAMPLES
   $ aff order account
 ```
 
-_See code: [src/commands/order/account.ts](https://github.com/lipanpan-hub/aliff/blob/v0.0.0/src/commands/order/account.ts)_
+_See code: [src/commands/order/account.ts](https://github.com/lipanpan-hub/aliff/blob/v2.0.1/src/commands/order/account.ts)_
 
 ## `aff order confirm`
 
@@ -522,7 +522,7 @@ EXAMPLES
   $ aff order confirm --draft-no 88SYT20260324419012
 ```
 
-_See code: [src/commands/order/confirm.ts](https://github.com/lipanpan-hub/aliff/blob/v0.0.0/src/commands/order/confirm.ts)_
+_See code: [src/commands/order/confirm.ts](https://github.com/lipanpan-hub/aliff/blob/v2.0.1/src/commands/order/confirm.ts)_
 
 ## `aff order create`
 
@@ -552,7 +552,7 @@ EXAMPLES
   $ aff order create
 ```
 
-_See code: [src/commands/order/create.ts](https://github.com/lipanpan-hub/aliff/blob/v0.0.0/src/commands/order/create.ts)_
+_See code: [src/commands/order/create.ts](https://github.com/lipanpan-hub/aliff/blob/v2.0.1/src/commands/order/create.ts)_
 
 ## `aff order detail`
 
@@ -577,7 +577,7 @@ EXAMPLES
   $ aff order detail
 ```
 
-_See code: [src/commands/order/detail.ts](https://github.com/lipanpan-hub/aliff/blob/v0.0.0/src/commands/order/detail.ts)_
+_See code: [src/commands/order/detail.ts](https://github.com/lipanpan-hub/aliff/blob/v2.0.1/src/commands/order/detail.ts)_
 
 ## `aff order invalidate`
 
@@ -601,7 +601,7 @@ EXAMPLES
   $ aff order invalidate --draft-no 88SYT20260324419012
 ```
 
-_See code: [src/commands/order/invalidate.ts](https://github.com/lipanpan-hub/aliff/blob/v0.0.0/src/commands/order/invalidate.ts)_
+_See code: [src/commands/order/invalidate.ts](https://github.com/lipanpan-hub/aliff/blob/v2.0.1/src/commands/order/invalidate.ts)_
 
 ## `aff order list`
 
@@ -629,7 +629,7 @@ EXAMPLES
   $ aff order list
 ```
 
-_See code: [src/commands/order/list.ts](https://github.com/lipanpan-hub/aliff/blob/v0.0.0/src/commands/order/list.ts)_
+_See code: [src/commands/order/list.ts](https://github.com/lipanpan-hub/aliff/blob/v2.0.1/src/commands/order/list.ts)_
 
 ## `aff order refund`
 
@@ -653,7 +653,7 @@ EXAMPLES
   $ aff order refund --draft-no 88SYT20260324419012
 ```
 
-_See code: [src/commands/order/refund.ts](https://github.com/lipanpan-hub/aliff/blob/v0.0.0/src/commands/order/refund.ts)_
+_See code: [src/commands/order/refund.ts](https://github.com/lipanpan-hub/aliff/blob/v2.0.1/src/commands/order/refund.ts)_
 
 ## `aff order reject`
 
@@ -677,7 +677,7 @@ EXAMPLES
   $ aff order reject --draft-no 88SYT20260324419012
 ```
 
-_See code: [src/commands/order/reject.ts](https://github.com/lipanpan-hub/aliff/blob/v0.0.0/src/commands/order/reject.ts)_
+_See code: [src/commands/order/reject.ts](https://github.com/lipanpan-hub/aliff/blob/v2.0.1/src/commands/order/reject.ts)_
 
 ## `aff order sign`
 
@@ -701,7 +701,7 @@ EXAMPLES
   $ aff order sign --draft-no 88SYT20260324419012
 ```
 
-_See code: [src/commands/order/sign.ts](https://github.com/lipanpan-hub/aliff/blob/v0.0.0/src/commands/order/sign.ts)_
+_See code: [src/commands/order/sign.ts](https://github.com/lipanpan-hub/aliff/blob/v2.0.1/src/commands/order/sign.ts)_
 
 ## `aff order summary`
 
@@ -721,7 +721,7 @@ EXAMPLES
   $ aff order summary
 ```
 
-_See code: [src/commands/order/summary.ts](https://github.com/lipanpan-hub/aliff/blob/v0.0.0/src/commands/order/summary.ts)_
+_See code: [src/commands/order/summary.ts](https://github.com/lipanpan-hub/aliff/blob/v2.0.1/src/commands/order/summary.ts)_
 
 ## `aff prod-detail`
 
@@ -749,7 +749,7 @@ EXAMPLES
   $ aff prod-detail
 ```
 
-_See code: [src/commands/prod-detail.ts](https://github.com/lipanpan-hub/aliff/blob/v0.0.0/src/commands/prod-detail.ts)_
+_See code: [src/commands/prod-detail.ts](https://github.com/lipanpan-hub/aliff/blob/v2.0.1/src/commands/prod-detail.ts)_
 
 ## `aff publish`
 
@@ -779,7 +779,7 @@ EXAMPLES
   $ aff publish
 ```
 
-_See code: [src/commands/publish.ts](https://github.com/lipanpan-hub/aliff/blob/v0.0.0/src/commands/publish.ts)_
+_See code: [src/commands/publish.ts](https://github.com/lipanpan-hub/aliff/blob/v2.0.1/src/commands/publish.ts)_
 
 ## `aff search`
 
@@ -807,7 +807,7 @@ EXAMPLES
   $ aff search
 ```
 
-_See code: [src/commands/search.ts](https://github.com/lipanpan-hub/aliff/blob/v0.0.0/src/commands/search.ts)_
+_See code: [src/commands/search.ts](https://github.com/lipanpan-hub/aliff/blob/v2.0.1/src/commands/search.ts)_
 
 ## `aff shop-daily`
 
@@ -827,7 +827,7 @@ EXAMPLES
   $ aff shop-daily
 ```
 
-_See code: [src/commands/shop-daily.ts](https://github.com/lipanpan-hub/aliff/blob/v0.0.0/src/commands/shop-daily.ts)_
+_See code: [src/commands/shop-daily.ts](https://github.com/lipanpan-hub/aliff/blob/v2.0.1/src/commands/shop-daily.ts)_
 
 ## `aff shops`
 
@@ -847,7 +847,7 @@ EXAMPLES
   $ aff shops
 ```
 
-_See code: [src/commands/shops.ts](https://github.com/lipanpan-hub/aliff/blob/v0.0.0/src/commands/shops.ts)_
+_See code: [src/commands/shops.ts](https://github.com/lipanpan-hub/aliff/blob/v2.0.1/src/commands/shops.ts)_
 
 ## `aff supplier search`
 
@@ -872,7 +872,7 @@ EXAMPLES
   $ aff supplier search --query "常州工厂"
 ```
 
-_See code: [src/commands/supplier/search.ts](https://github.com/lipanpan-hub/aliff/blob/v0.0.0/src/commands/supplier/search.ts)_
+_See code: [src/commands/supplier/search.ts](https://github.com/lipanpan-hub/aliff/blob/v2.0.1/src/commands/supplier/search.ts)_
 
 ## `aff trend`
 
@@ -897,7 +897,7 @@ EXAMPLES
   $ aff trend
 ```
 
-_See code: [src/commands/trend.ts](https://github.com/lipanpan-hub/aliff/blob/v0.0.0/src/commands/trend.ts)_
+_See code: [src/commands/trend.ts](https://github.com/lipanpan-hub/aliff/blob/v2.0.1/src/commands/trend.ts)_
 
 ## `aff version`
 

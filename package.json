@@ -1,7 +1,7 @@
 {
   "name": "@lppx/aliff",
   "description": "A developer-friendly multi-command CLI tool",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "author": "lppx",
   "bin": {
     "aff": "./bin/run.js"
